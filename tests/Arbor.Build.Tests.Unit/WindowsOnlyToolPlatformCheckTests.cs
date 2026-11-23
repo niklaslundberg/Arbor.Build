@@ -89,7 +89,8 @@ public class WindowsOnlyToolPlatformCheckTests
             return; // test only applicable on non-Windows
         }
 
-        var tool = new MSBuildEnvironmentVerification();
+        using var fs = new MemoryFileSystem();
+        var tool = new MSBuildEnvironmentVerification(fs);
 
         // No MSBuild path variable is provided - on non-Windows the tool should skip gracefully
         ExitCode exitCode = await tool.ExecuteAsync(Logger.None, [], [], CancellationToken.None);
@@ -100,7 +101,9 @@ public class WindowsOnlyToolPlatformCheckTests
     [Fact(DisplayName = "MSBuildEnvironmentVerification should skip when DotNet MSBuild is enabled")]
     public async Task MSBuildEnvironmentVerification_ShouldSkipWhenDotNetMSBuildIsEnabled()
     {
-        var tool = new MSBuildEnvironmentVerification();
+        using var fs = new MemoryFileSystem();
+
+        var tool = new MSBuildEnvironmentVerification(fs);
         var buildVariables = new List<IVariable>
         {
             new BuildVariable(WellKnownVariables.ExternalTools_MSBuild_DotNetEnabled, "true")
