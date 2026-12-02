@@ -38,6 +38,7 @@ SET Arbor.Build.NetAssembly.Copyright=� Niklas Lundberg 2014-2026
 SET Arbor.Build.NetAssembly.Trademark=Arbor.Build TM
 SET Arbor.Build.NetAssembly.Product=Arbor.Build
 SET Arbor.Build.Tools.External.MSBuild.Verbosity=minimal
+SET Arbor.Build.Tools.External.MSBuild.DotNet.Enabled=true
 SET Arbor.Build.NuGet.Package.AllowManifestReWriteEnabled=true
 SET Arbor.Build.WebDeploy.PreCompilation.Enabled=true
 SET Arbor.Build.Cleanup.KillProcessesAfterBuild.Enabled=true
